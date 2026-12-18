@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MFI Klikloan d.o.o. Podgorica | Mikrokreditna finansijska institucija</title>
+    <style>
+        /* Nova paleta: Bordo crvena i topla braon */
+        :root {
+            --primary: #5c1a24;        /* Duboka bordo crvena (zaglavlje, footer, naslovi) */
+            --primary-light: #7c2633;  /* Svjetlija bordo za gradijent */
+            --accent: #8c5a3c;         /* Topla braon / karamel (dugmad, detalji, linije) */
+            --accent-hover: #6e442b;   /* Tamnija braon na prelaz mišem */
+            --bg-light: #f9f6f4;       /* Veoma svijetla, topla bež-siva pozadina sekcija */
+            --text-dark: #2c2220;      /* Tamno braon-siva za tekst */
+            --text-muted: #5c4f4b;     /* Prigušena braon-siva za opise */
+            --white: #ffffff;
+            --border: #e6dcd7;         /* Blaga topla linija za okvire */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        /* Navigacija */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(92, 26, 36, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero sekcija */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            margin-bottom: 2.2rem;
+            opacity: 0.92;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.85rem 2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-accent:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary);
+        }
+
+        /* Opšte sekcije */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Usluge */
+        .bg-light {
+            background-color: var(--bg-light);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2.2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(44, 34, 32, 0.05);
+            border-top: 4px solid var(--accent);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.35rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .card .note {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--primary-light);
+            font-style: italic;
+        }
+
+        /* O nama */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .about-text h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+        }
+
+        .info-box {
+            background-color: var(--bg-light);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .info-box h4 {
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            gap: 1rem;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list strong {
+            color: var(--primary);
+        }
+
+        .info-list span {
+            text-align: right;
+            color: var(--text-dark);
+        }
+
+        /* Transparentnost */
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .doc-item {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .doc-item div h4 {
+            color: var(--primary);
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .doc-item div span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .doc-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .doc-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Kontakt */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 3rem;
+        }
+
+        .contact-details h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-item p, .contact-item a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+
+        .contact-form {
+            background: var(--bg-light);
+            padding: 2.2rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background: var(--white);
+            color: var(--text-dark);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .form-message {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 6px;
+            display: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .form-message.success {
+            background-color: #f3eae6;
+            color: var(--primary);
+            border: 1px solid var(--accent);
+            display: block;
+        }
+
+        /* Footer / Impressum */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #d6b29a;
+        }
+
+        .footer-col p {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            margin-bottom: 0.4rem;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 1.5rem auto 0;
+            text-align: center;
+            font-size: 0.85rem;
+            opacity: 0.75;
+        }
+
+        /* Responzivnost */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 0.8rem;
+            }
+            .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigacija -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">KLIK<span>LOAN</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#usluge">Usluge</a></li>
+                    <li><a href="#o-nama">O nama</a></li>
+                    <li><a href="#transparentnost">Dokumentacija</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero sekcija -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Licencirana MFI od 2007. godine • Nadzor CBCG</div>
+            <h1>Vaš pouzdan partner za mikrokreditiranje u Podgorici</h1>
+            <p>MFI „KLIKLOAN“ d.o.o. pruža namjenske kredite, usluge finansijskog lizinga i stručni konsalting za fizička i pravna lica u Crnoj Gori.</p>
+            <div>
+                <a href="#kontakt" class="btn btn-accent">Zatražite informaciju</a>
+                <a href="#usluge" class="btn btn-outline">Pogledajte usluge</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Usluge -->
+    <section id="usluge" class="bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Naše usluge</h2>
+                <p>Poslujemo u okviru licence Centralne banke Crne Gore, pružajući jasne i pouzdane finansijske usluge.</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Namjenski krediti</h3>
+                    <p>Odobravanje kredita za određene, namjenske svrhe za fizička i pravna lica u skladu sa regulativom za mikrokreditne finansijske institucije.</p>
+                    <p class="note">Kamatne stope, iznosi i rokovi otplate: dostupno na upit.</p>
+                </div>
+                <div class="card">
+                    <h3>Finansijski lizing</h3>
+                    <p>Fleksibilna rješenja finansijskog lizinga prilagođena vašim poslovnim ili ličnim potrebama, uz jednostavnu proceduru.</p>
+                    <p class="note">Uslovi finansiranja: definisani individualnim ugovorom.</p>
+                </div>
+                <div class="card">
+                    <h3>Konsultantske usluge</h3>
+                    <p>Stručna podrška i finansijski konsalting kako biste donijeli najbolje odluke za razvoj vašeg poslovanja ili lične finansije.</p>
+                    <p class="note">Zakažite sastanak u našoj kancelariji na Starom aerodromu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O nama -->
+    <section id="o-nama">
+        <div class="container">
+            <div class="section-title">
+                <h2>O nama</h2>
+                <p>Stabilnost, iskustvo i odgovorno poslovanje od marta 2007. godine.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>MFI „KLIKLOAN“ d.o.o. Podgorica</h3>
+                    <p>Osnovani smo 26. marta 2007. godine kao društvo sa ograničenom odgovornošću za mikrokreditiranje. Naše poslovanje se odvija pod direktnim nadzorom i licencom Centralne banke Crne Gore (CBCG).</p>
+                    <p>Naš cilj je da klijentima obezbijedimo profesionalnu uslugu, direktan pristup i podršku u realizaciji njihovih planova kroz namjenske kredite, lizing i konsalting.</p>
+                    <h3 style="margin-top: 2rem;">Uprava i rukovodstvo</h3>
+                    <p><strong>Izvršni direktor:</strong> Sandra Klikovac Bogavac<br>
+                    <strong>Ovlašćeno / povezano lice (evidencija CBCG):</strong> Milena Klikovac Mašanović</p>
+                </div>
+                <div class="info-box">
+                    <h4>Registracioni podaci</h4>
+                    <ul class="info-list">
+                        <li><strong>Puni naziv:</strong> <span>MFI „KLIKLOAN“ d.o.o. Podgorica</span></li>
+                        <li><strong>Pravni oblik:</strong> <span>d.o.o. (Mikrokreditna finansijska institucija)</span></li>
+                        <li><strong>Status:</strong> <span>Aktivan</span></li>
+                        <li><strong>Datum osnivanja:</strong> <span>26.03.2007.</span></li>
+                        <li><strong>PIB:</strong> <span>02656060</span></li>
+                        <li><strong>CRPS broj:</strong> <span>5 - 0368483 / 015</span></li>
+                        <li><strong>Regulator:</strong> <span>Centralna banka Crne Gore (CBCG)</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transparentnost i dokumentacija -->
+    <section id="transparentnost" class="bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Transparentnost i dokumentacija</h2>
+                <p>Zvanični izvještaji i dokumenta vezana za poslovanje institucije.</p>
+            </div>
+            <div class="docs-grid">
+                <div class="doc-item">
+                    <div>
+                        <h4>Finansijski izvještaji</h4>
+                        <span>Bilansi stanja i uspjeha (CBCG)</span>
+                    </div>
+                    <a href="#kontakt" class="doc-link">Na upit</a>
+                </div>
+                <div class="doc-item">
+                    <div>
+                        <h4>Opšti uslovi poslovanja</h4>
+                        <span>Pravila i procedure odobravanja</span>
+                    </div>
+                    <a href="#kontakt" class="doc-link">Na upit</a>
+                </div>
+                <div class="doc-item">
+                    <div>
+                        <h4>Informacioni list</h4>
+                        <span>Pregled uslova i troškova</span>
+                    </div>
+                    <a href="#kontakt" class="doc-link">Na upit</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section id="kontakt">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kontaktirajte nas</h2>
+                <p>Posjetite nas u našoj kancelariji na Starom aerodromu u Podgorici ili nam pošaljite upit putem forme.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-details">
+                    <h3>Podaci za kontakt</h3>
+                    <div class="contact-item">
+                        <strong>Adresa:</strong>
+                        <p>Ulica Bracana Bracanovića br. 49 (Stari aerodrom)<br>81000 Podgorica, Crna Gora</p>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Telefon:</strong>
+                        <p><a href="tel:+38220633953">+382 20 633 953</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong>
+                        <p><a href="mailto:klikloan@t-com.me">klikloan@t-com.me</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Radno vrijeme:</strong>
+                        <p>Ponedjeljak – petak: 08:00 – 16:00h<br>Vikendom: Ne radimo</p>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form id="upitForma">
+                        <div class="form-group">
+                            <label for="ime">Ime i prezime</label>
+                            <input type="text" id="ime" required placeholder="Vaše ime i prezime">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email adresa ili telefon</label>
+                            <input type="text" id="email" required placeholder="vas.email@domen.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="usluga">Usluga koja vas zanima</label>
+                            <select id="usluga">
+                                <option value="kredit">Namjenski kredit</option>
+                                <option value="lizing">Finansijski lizing</option>
+                                <option value="konsalting">Konsultantske usluge</option>
+                                <option value="ostalo">Opšti upit</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="poruka">Poruka</label>
+                            <textarea id="poruka" required placeholder="Napišite vaše pitanje..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-accent" style="width: 100%;">Pošalji upit</button>
+                        <div id="formMessage" class="form-message"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Impressum -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>MFI „KLIKLOAN“ d.o.o.</h4>
+                <p>Društvo sa ograničenom odgovornošću – mikrokreditna finansijska institucija.</p>
+                <p>Posluje pod nadzorom Centralne banke Crne Gore (CBCG).</p>
+            </div>
+            <div class="footer-col">
+                <h4>Impressum</h4>
+                <p>PIB: 02656060</p>
+                <p>CRPS: 5 - 0368483 / 015</p>
+                <p>Osnovano: 26. mart 2007.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Kontakt</h4>
+                <p>Ulica Bracana Bracanovića br. 49, Stari aerodrom, Podgorica</p>
+                <p>Tel: +382 20 633 953</p>
+                <p>Email: klikloan@t-com.me</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MFI „KLIKLOAN“ d.o.o. Podgorica. Sva prava zadržana.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('upitForma').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const msg = document.getElementById('formMessage');
+            msg.textContent = 'Hvala na upitu! Poruka je uspješno pripremljena. (Za stvarno slanje potrebno je povezati backend ili email servis.)';
+            msg.className = 'form-message success';
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
